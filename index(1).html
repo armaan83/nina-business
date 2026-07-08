@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AdriaLaunch — Business Setup Consultants in Croatia</title>
+<meta name="description" content="We help entrepreneurs open companies in Croatia: legal establishment, bank accounts, and finding office or shop rentals. Start your Croatian business with confidence.">
+<style>
+  :root{
+    --navy:#0b1f3a;
+    --navy2:#122b4f;
+    --blue:#1e6fd9;
+    --azure:#38b6ff;
+    --red:#e63946;
+    --ink:#1c2733;
+    --muted:#5f6f81;
+    --bg:#f6f9fc;
+    --white:#ffffff;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(11,31,58,.10);
+    --shadow-lg:0 24px 60px rgba(11,31,58,.18);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block}
+  a{text-decoration:none;color:inherit}
+  ul{list-style:none}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px}
+  section{padding:96px 0}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--blue);background:rgba(30,111,217,.09);
+    padding:8px 16px;border-radius:999px;margin-bottom:18px;
+  }
+  .eyebrow::before{content:'';width:8px;height:8px;border-radius:2px;background:var(--red)}
+  h2.section-title{font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.15;letter-spacing:-.02em;color:var(--navy);margin-bottom:16px}
+  p.section-sub{color:var(--muted);max-width:640px;font-size:1.06rem;margin-bottom:52px}
+  .center{text-align:center}
+  .center p.section-sub{margin-left:auto;margin-right:auto}
+
+  /* ===== NAV ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(11,31,58,.72);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:11px;color:#fff;font-weight:800;font-size:1.18rem;letter-spacing:-.02em}
+  .logo .mark{
+    width:38px;height:38px;border-radius:10px;
+    background:linear-gradient(135deg,var(--red) 0 50%,#fff 50% 100%);
+    position:relative;overflow:hidden;flex-shrink:0;
+    box-shadow:0 4px 12px rgba(230,57,70,.35);
+  }
+  .logo .mark::after{
+    content:'';position:absolute;inset:0;
+    background:
+      linear-gradient(45deg, transparent 46%, rgba(11,31,58,.25) 46% 54%, transparent 54%);
+  }
+  .logo span.accent{color:var(--azure)}
+  nav ul{display:flex;gap:34px;align-items:center}
+  nav a{color:rgba(255,255,255,.82);font-size:.94rem;font-weight:500;transition:color .2s}
+  nav a:hover{color:#fff}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;justify-content:center;
+    padding:14px 28px;border-radius:12px;font-weight:700;font-size:.97rem;
+    cursor:pointer;border:none;transition:transform .2s, box-shadow .2s, background .2s;
+  }
+  .btn-primary{background:linear-gradient(120deg,var(--red),#ff5b67);color:#fff;box-shadow:0 8px 22px rgba(230,57,70,.35)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(230,57,70,.45)}
+  .btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
+  .btn-ghost:hover{background:rgba(255,255,255,.18)}
+  .btn-nav{padding:10px 22px;font-size:.9rem}
+  .hamburger{display:none;background:none;border:none;cursor:pointer;padding:6px}
+  .hamburger span{display:block;width:24px;height:2px;background:#fff;margin:5px 0;border-radius:2px;transition:.3s}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(56,182,255,.28), transparent 60%),
+      radial-gradient(700px 480px at -10% 110%, rgba(230,57,70,.22), transparent 60%),
+      linear-gradient(160deg,var(--navy) 0%, var(--navy2) 55%, #0e3a66 100%);
+    color:#fff;
+    padding:190px 0 120px;
+  }
+  .hero::before{ /* subtle checkerboard motif */
+    content:'';position:absolute;inset:0;opacity:.05;pointer-events:none;
+    background-image:
+      linear-gradient(45deg,#fff 25%,transparent 25%,transparent 75%,#fff 75%),
+      linear-gradient(45deg,#fff 25%,transparent 25%,transparent 75%,#fff 75%);
+    background-size:60px 60px;background-position:0 0,30px 30px;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;position:relative}
+  .hero h1{font-size:clamp(2.4rem,5vw,3.7rem);line-height:1.08;letter-spacing:-.025em;margin:18px 0 22px;font-weight:800}
+  .hero h1 .grad{background:linear-gradient(90deg,var(--azure),#8fd8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{color:rgba(255,255,255,.78);font-size:1.13rem;max-width:540px;margin-bottom:36px}
+  .hero .badge{
+    display:inline-flex;align-items:center;gap:10px;font-size:.83rem;font-weight:600;
+    background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);
+    padding:8px 18px;border-radius:999px;color:rgba(255,255,255,.9);
+  }
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+  .hero-cta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:56px}
+  .hero-stats{display:flex;gap:44px;flex-wrap:wrap}
+  .stat b{display:block;font-size:1.9rem;letter-spacing:-.02em;color:#fff}
+  .stat span{font-size:.86rem;color:rgba(255,255,255,.6)}
+
+  .hero-card{
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:24px;padding:34px;backdrop-filter:blur(8px);
+    box-shadow:var(--shadow-lg);
+  }
+  .hero-card h3{font-size:1.02rem;font-weight:700;margin-bottom:22px;color:#fff;display:flex;align-items:center;gap:10px}
+  .hero-card h3 svg{flex-shrink:0}
+  .check-item{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08);align-items:flex-start}
+  .check-item:last-child{border-bottom:none}
+  .check-item .ic{
+    width:34px;height:34px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    background:rgba(56,182,255,.16);
+  }
+  .check-item b{display:block;font-size:.95rem;color:#fff}
+  .check-item span{font-size:.83rem;color:rgba(255,255,255,.62)}
+
+  /* ===== TRUSTBAR ===== */
+  .trustbar{background:var(--white);border-bottom:1px solid #e8eef5;padding:26px 0}
+  .trust-items{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:center}
+  .trust-item{display:flex;align-items:center;gap:11px;color:var(--muted);font-size:.92rem;font-weight:600}
+  .trust-item svg{flex-shrink:0}
+
+  /* ===== SERVICES ===== */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .card{
+    background:var(--white);border-radius:var(--radius);padding:36px 30px;
+    box-shadow:var(--shadow);border:1px solid #eaf0f7;
+    transition:transform .25s, box-shadow .25s;position:relative;overflow:hidden;
+  }
+  .card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:4px;
+    background:linear-gradient(90deg,var(--blue),var(--azure));
+    transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+  .card:hover::before{transform:scaleX(1)}
+  .card .icon{
+    width:58px;height:58px;border-radius:15px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,rgba(30,111,217,.1),rgba(56,182,255,.14));margin-bottom:22px;
+  }
+  .card h3{font-size:1.22rem;color:var(--navy);margin-bottom:10px;letter-spacing:-.01em}
+  .card p{color:var(--muted);font-size:.95rem;margin-bottom:16px}
+  .card ul{margin-top:4px}
+  .card ul li{
+    font-size:.9rem;color:var(--ink);padding:6px 0 6px 26px;position:relative;
+  }
+  .card ul li::before{
+    content:'';position:absolute;left:0;top:12px;width:14px;height:14px;
+    background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%231e6fd9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>') no-repeat center/contain;
+  }
+
+  /* ===== PROCESS ===== */
+  .process{background:linear-gradient(180deg,#fff 0%,var(--bg) 100%)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:step}
+  .step{
+    background:var(--white);border-radius:var(--radius);padding:34px 26px;
+    border:1px solid #eaf0f7;box-shadow:var(--shadow);position:relative;
+  }
+  .step .num{
+    width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--navy),#1a3f70);color:#fff;font-weight:800;font-size:1.1rem;
+    margin-bottom:20px;box-shadow:0 6px 16px rgba(11,31,58,.25);
+  }
+  .step:nth-child(4) .num{background:linear-gradient(135deg,var(--red),#ff6b74);box-shadow:0 6px 16px rgba(230,57,70,.3)}
+  .step h4{font-size:1.05rem;color:var(--navy);margin-bottom:8px}
+  .step p{font-size:.9rem;color:var(--muted)}
+  .step .tag{
+    display:inline-block;margin-top:14px;font-size:.75rem;font-weight:700;color:var(--blue);
+    background:rgba(30,111,217,.09);padding:4px 12px;border-radius:999px;
+  }
+
+  /* ===== WHY CROATIA ===== */
+  .why{
+    background:
+      radial-gradient(800px 400px at 100% 0%, rgba(56,182,255,.16), transparent 55%),
+      linear-gradient(160deg,var(--navy),var(--navy2));
+    color:#fff;position:relative;overflow:hidden;
+  }
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .why h2{color:#fff}
+  .why p.section-sub{color:rgba(255,255,255,.68);margin-bottom:34px}
+  .why-list li{
+    display:flex;gap:16px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.09);align-items:flex-start;
+  }
+  .why-list li:last-child{border:none}
+  .why-list .ic{
+    width:40px;height:40px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    background:rgba(56,182,255,.15);
+  }
+  .why-list b{display:block;font-size:1rem}
+  .why-list span{font-size:.88rem;color:rgba(255,255,255,.62)}
+  .why-visual{
+    display:grid;grid-template-columns:1fr 1fr;gap:18px;
+  }
+  .fact{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);
+    border-radius:18px;padding:28px 22px;backdrop-filter:blur(6px);
+  }
+  .fact b{display:block;font-size:2rem;letter-spacing:-.02em;background:linear-gradient(90deg,#8fd8ff,var(--azure));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .fact span{font-size:.85rem;color:rgba(255,255,255,.65)}
+  .fact:nth-child(2){transform:translateY(22px)}
+  .fact:nth-child(4){transform:translateY(22px)}
+
+  /* ===== TESTIMONIALS ===== */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .quote{
+    background:var(--white);border-radius:var(--radius);padding:34px 30px;
+    border:1px solid #eaf0f7;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:18px;
+  }
+  .quote .stars{color:#f5a623;font-size:1rem;letter-spacing:2px}
+  .quote p{color:var(--ink);font-size:.96rem;font-style:italic;flex:1}
+  .quote .who{display:flex;align-items:center;gap:14px}
+  .avatar{
+    width:46px;height:46px;border-radius:50%;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1rem;
+  }
+  .quote .who b{display:block;font-size:.93rem;color:var(--navy)}
+  .quote .who span{font-size:.8rem;color:var(--muted)}
+
+  /* ===== FAQ ===== */
+  .faq-wrap{max-width:800px;margin:0 auto}
+  details{
+    background:var(--white);border:1px solid #eaf0f7;border-radius:14px;
+    margin-bottom:14px;box-shadow:var(--shadow);overflow:hidden;
+  }
+  summary{
+    cursor:pointer;padding:22px 26px;font-weight:700;color:var(--navy);font-size:1.02rem;
+    list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:'+';font-size:1.5rem;font-weight:400;color:var(--blue);transition:transform .25s;flex-shrink:0;
+  }
+  details[open] summary::after{transform:rotate(45deg)}
+  details .answer{padding:0 26px 24px;color:var(--muted);font-size:.95rem}
+
+  /* ===== CTA / CONTACT ===== */
+  .contact{
+    background:
+      radial-gradient(700px 400px at 0% 100%, rgba(230,57,70,.16), transparent 55%),
+      linear-gradient(150deg,var(--navy) 10%, #0e3a66 100%);
+    color:#fff;
+  }
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .contact h2{color:#fff}
+  .contact p.section-sub{color:rgba(255,255,255,.68);margin-bottom:36px}
+  .c-item{display:flex;gap:16px;align-items:center;padding:14px 0}
+  .c-item .ic{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.09);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .c-item b{display:block;font-size:.95rem}
+  .c-item span{font-size:.87rem;color:rgba(255,255,255,.6)}
+  form{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    border-radius:22px;padding:38px;backdrop-filter:blur(8px);
+  }
+  .f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  label{display:block;font-size:.82rem;font-weight:600;margin:16px 0 7px;color:rgba(255,255,255,.85)}
+  input,select,textarea{
+    width:100%;padding:13px 16px;border-radius:11px;font-size:.95rem;font-family:inherit;
+    border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;outline:none;
+    transition:border .2s, background .2s;
+  }
+  input::placeholder,textarea::placeholder{color:rgba(255,255,255,.4)}
+  input:focus,select:focus,textarea:focus{border-color:var(--azure);background:rgba(255,255,255,.12)}
+  select{appearance:none;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>');background-repeat:no-repeat;background-position:right 16px center}
+  select option{color:var(--ink)}
+  form .btn{width:100%;margin-top:26px}
+  .form-note{font-size:.78rem;color:rgba(255,255,255,.5);text-align:center;margin-top:14px}
+
+  /* ===== FOOTER ===== */
+  footer{background:#081729;color:rgba(255,255,255,.65);padding:64px 0 30px}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:44px;margin-bottom:48px}
+  footer h5{color:#fff;font-size:.95rem;margin-bottom:18px;letter-spacing:.02em}
+  footer li{margin-bottom:11px;font-size:.9rem}
+  footer li a:hover{color:var(--azure)}
+  .foot-desc{font-size:.9rem;margin-top:16px;max-width:300px}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.09);padding-top:26px;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.82rem;
+  }
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 960px){
+    .hero-grid,.why-grid,.contact-grid{grid-template-columns:1fr;gap:48px}
+    .cards,.quotes{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .fact:nth-child(2),.fact:nth-child(4){transform:none}
+  }
+  @media (max-width: 680px){
+    section{padding:70px 0}
+    .cards,.quotes,.steps,.f-row{grid-template-columns:1fr}
+    .hero{padding:150px 0 80px}
+    .hero-stats{gap:28px}
+    nav ul{
+      position:fixed;top:72px;left:0;right:0;flex-direction:column;gap:0;
+      background:var(--navy);padding:10px 0 20px;display:none;border-bottom:1px solid rgba(255,255,255,.1);
+    }
+    nav ul.open{display:flex}
+    nav ul li{width:100%;text-align:center;padding:13px 0}
+    .hamburger{display:block}
+    .btn-nav{display:none}
+    form{padding:26px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">
+      <div class="mark"></div>
+      Adria<span class="accent">Launch</span>
+    </a>
+    <nav>
+      <ul id="menu">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">How It Works</a></li>
+        <li><a href="#why">Why Croatia</a></li>
+        <li><a href="#testimonials">Clients</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a href="#contact" class="btn btn-primary btn-nav">Free Consultation</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge"><span class="dot"></span>Accepting new clients for 2026</span>
+      <h1>Start Your Business in <span class="grad">Croatia</span> — Without the Headaches</h1>
+      <p class="lead">From company registration and bank accounts to finding the perfect office or shop — we guide international entrepreneurs through every step of establishing a business on the Adriatic.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Book a Free Consultation
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="#services" class="btn btn-ghost">Explore Services</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>250+</b><span>Companies Established</span></div>
+        <div class="stat"><b>30+</b><span>Countries Served</span></div>
+        <div class="stat"><b>10 yrs</b><span>Local Experience</span></div>
+        <div class="stat"><b>98%</b><span>Client Satisfaction</span></div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h3>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38b6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        Everything handled for you
+      </h3>
+      <div class="check-item">
+        <div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#38b6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1m4 0h1M9 13h1m4 0h1M9 17h1m4 0h1"/></svg></div>
+        <div><b>Company Formation (d.o.o. / j.d.o.o.)</b><span>Registered and ready in as little as 2–3 weeks</span></div>
+      </div>
+      <div class="check-item">
+        <div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#38b6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+        <div><b>Business Bank Account</b><span>We prepare documents and accompany you to the bank</span></div>
+      </div>
+      <div class="check-item">
+        <div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#38b6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg></div>
+        <div><b>Legal &amp; Notary Support</b><span>Trusted lawyers, notaries and translators by your side</span></div>
+      </div>
+      <div class="check-item">
+        <div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#38b6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><b>Office &amp; Shop Rentals</b><span>Curated commercial spaces in Zagreb, Split &amp; beyond</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TRUSTBAR ================= -->
+<div class="trustbar">
+  <div class="container trust-items">
+    <div class="trust-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e6fd9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      EU Member State Access
+    </div>
+    <div class="trust-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e6fd9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15 8.5A3.5 3.5 0 0 0 8.5 11c0 2 1.5 3 3.5 3s3.5 1 3.5 3a3.5 3.5 0 0 1-6.5 1.5"/><line x1="12" y1="5" x2="12" y2="19"/></svg>
+      Euro (€) Currency Zone
+    </div>
+    <div class="trust-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e6fd9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><polyline points="9 12 11 14 15 10"/></svg>
+      Licensed Local Partners
+    </div>
+    <div class="trust-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e6fd9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      English, German &amp; Croatian
+    </div>
+    <div class="trust-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e6fd9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Setup in 2–4 Weeks
+    </div>
+  </div>
+</div>
+
+<!-- ================= SERVICES ================= -->
+<section id="services">
+  <div class="container">
+    <div class="center reveal">
+      <span class="eyebrow">Our Services</span>
+      <h2 class="section-title">One Partner for Your Entire Croatian Setup</h2>
+      <p class="section-sub">Skip the bureaucracy maze. We coordinate lawyers, notaries, banks and landlords so you can focus on your business — not paperwork.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1e6fd9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1m4 0h1M9 13h1m4 0h1M9 17h1m4 0h1"/></svg></div>
+        <h3>Company Formation</h3>
+        <p>Full registration of your Croatian company — we handle the court registry, tax number (OIB), and all official filings.</p>
+        <ul>
+          <li>d.o.o. (LLC) &amp; j.d.o.o. (simple LLC)</li>
+          <li>Branch offices &amp; subsidiaries</li>
+          <li>Craft business (obrt) registration</li>
+          <li>VAT &amp; tax authority registration</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1e6fd9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/><line x1="5" y1="15" x2="9" y2="15"/></svg></div>
+        <h3>Bank Account Opening</h3>
+        <p>Opening a business account as a foreigner can be tricky. We prepare everything in advance and go with you in person.</p>
+        <ul>
+          <li>Bank selection &amp; comparison</li>
+          <li>Document preparation &amp; translation</li>
+          <li>In-person accompaniment</li>
+          <li>Online banking &amp; card setup</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1e6fd9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+        <h3>Legal Establishment</h3>
+        <p>Our vetted network of Croatian lawyers and notaries ensures your business is founded on solid legal ground.</p>
+        <ul>
+          <li>Articles of association drafting</li>
+          <li>Notary appointments &amp; apostilles</li>
+          <li>Certified sworn translations</li>
+          <li>Contracts &amp; compliance review</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1e6fd9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h3>Office &amp; Shop Rentals</h3>
+        <p>We scout, shortlist and negotiate commercial spaces that fit your budget — from Zagreb offices to seaside storefronts.</p>
+        <ul>
+          <li>Office, retail &amp; warehouse search</li>
+          <li>Lease negotiation in Croatian</li>
+          <li>Registered address / virtual office</li>
+          <li>Utility &amp; internet setup</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1e6fd9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <h3>Residence &amp; Work Permits</h3>
+        <p>Planning to live in Croatia while running your business? We assist with the immigration side too.</p>
+        <ul>
+          <li>Temporary residence applications</li>
+          <li>Work permit coordination</li>
+          <li>Family reunification guidance</li>
+          <li>Digital nomad visa support</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1e6fd9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h6m-7 4h8m-6 4h4M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/></svg></div>
+        <h3>Accounting &amp; Ongoing Support</h3>
+        <p>After launch, we connect you with English-speaking accountants and stay available as your local partner.</p>
+        <ul>
+          <li>Bookkeeping &amp; payroll referrals</li>
+          <li>Annual reporting reminders</li>
+          <li>Hiring &amp; HR basics</li>
+          <li>Ongoing advisory retainers</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section id="process" class="process">
+  <div class="container">
+    <div class="center reveal">
+      <span class="eyebrow">How It Works</span>
+      <h2 class="section-title">From First Call to Open Doors in 4 Steps</h2>
+      <p class="section-sub">A clear, transparent path — you always know exactly where your setup stands.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="num">1</div>
+        <h4>Free Consultation</h4>
+        <p>We discuss your business idea, recommend the right legal form, and give you a clear cost &amp; timeline overview.</p>
+        <span class="tag">Day 1</span>
+      </div>
+      <div class="step reveal">
+        <div class="num">2</div>
+        <h4>Legal Establishment</h4>
+        <p>We prepare founding documents, book the notary, obtain your OIB, and register your company at the commercial court.</p>
+        <span class="tag">Week 1–2</span>
+      </div>
+      <div class="step reveal">
+        <div class="num">3</div>
+        <h4>Bank &amp; Registrations</h4>
+        <p>Your business bank account is opened, share capital deposited, and tax &amp; VAT registrations completed.</p>
+        <span class="tag">Week 2–3</span>
+      </div>
+      <div class="step reveal">
+        <div class="num">4</div>
+        <h4>Find Your Space</h4>
+        <p>We tour offices or shops with you, negotiate the lease, and hand you the keys to your new Croatian business.</p>
+        <span class="tag">Week 3–4</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY CROATIA ================= -->
+<section id="why" class="why">
+  <div class="container why-grid">
+    <div class="reveal">
+      <span class="eyebrow" style="background:rgba(56,182,255,.14);color:#8fd8ff">Why Croatia</span>
+      <h2 class="section-title">A Gateway to the EU on the Adriatic Coast</h2>
+      <p class="section-sub">Croatia combines full EU membership, the euro, and Schengen access with a lifestyle and cost base that's hard to beat.</p>
+      <ul class="why-list">
+        <li>
+          <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#38b6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <div><b>Full EU &amp; Schengen Member</b><span>Sell to 450M consumers and travel freely across Europe.</span></div>
+        </li>
+        <li>
+          <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#38b6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <div><b>Competitive Tax Environment</b><span>10% corporate tax for smaller companies (18% standard).</span></div>
+        </li>
+        <li>
+          <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#38b6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+          <div><b>Booming Tourism &amp; Tech Scene</b><span>20M+ visitors a year and a fast-growing startup ecosystem.</span></div>
+        </li>
+        <li>
+          <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#38b6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          <div><b>Skilled, English-Speaking Workforce</b><span>Educated talent at competitive salary levels for the EU.</span></div>
+        </li>
+      </ul>
+    </div>
+    <div class="why-visual reveal">
+      <div class="fact"><b>10%</b><span>Corporate tax rate for revenue under €1M</span></div>
+      <div class="fact"><b>€1</b><span>Minimum share capital for a j.d.o.o. company</span></div>
+      <div class="fact"><b>450M</b><span>EU consumers reachable from day one</span></div>
+      <div class="fact"><b>#1</b><span>Safest &amp; sunniest business lifestyle on the Adriatic</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section id="testimonials">
+  <div class="container">
+    <div class="center reveal">
+      <span class="eyebrow">Client Stories</span>
+      <h2 class="section-title">Entrepreneurs Who Made the Move</h2>
+      <p class="section-sub">From tech founders to café owners — here's what our clients say about launching in Croatia with us.</p>
+    </div>
+    <div class="quotes">
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>"I tried to open a company on my own and got lost in translation — literally. AdriaLaunch had my d.o.o. registered and my bank account open in under three weeks."</p>
+        <div class="who">
+          <div class="avatar" style="background:linear-gradient(135deg,#1e6fd9,#38b6ff)">MK</div>
+          <div><b>Markus K.</b><span>Software Agency Founder · Germany</span></div>
+        </div>
+      </div>
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>"They didn't just handle the paperwork — they found us the perfect storefront in Split's old town and negotiated the lease. We opened our shop before the summer season."</p>
+        <div class="who">
+          <div class="avatar" style="background:linear-gradient(135deg,#e63946,#ff8a5c)">SJ</div>
+          <div><b>Sarah &amp; James T.</b><span>Boutique Owners · United Kingdom</span></div>
+        </div>
+      </div>
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>"As a US citizen, the residence permit and banking rules were confusing. The team walked me through every appointment. Truly a one-stop service."</p>
+        <div class="who">
+          <div class="avatar" style="background:linear-gradient(135deg,#0b1f3a,#1e6fd9)">DR</div>
+          <div><b>Daniel R.</b><span>E-commerce Entrepreneur · USA</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" style="background:#fff">
+  <div class="container">
+    <div class="center reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-sub">Quick answers to what founders ask us most. Have another question? Just get in touch.</p>
+    </div>
+    <div class="faq-wrap reveal">
+      <details open>
+        <summary>Can foreigners own 100% of a Croatian company?</summary>
+        <div class="answer">Yes. Croatia places no restrictions on foreign ownership — EU and non-EU citizens alike can be the sole owner and director of a Croatian d.o.o. or j.d.o.o.</div>
+      </details>
+      <details>
+        <summary>How long does it take to open a company?</summary>
+        <div class="answer">With documents ready, registration typically takes 2–3 weeks, including the notary, court registration, tax number (OIB), and bank account. We manage the entire timeline for you.</div>
+      </details>
+      <details>
+        <summary>What is the minimum capital required?</summary>
+        <div class="answer">A standard d.o.o. requires €2,500 in share capital, while a simplified j.d.o.o. can be founded with as little as €1. We'll advise which structure fits your plans best.</div>
+      </details>
+      <details>
+        <summary>Do I need to be in Croatia to set everything up?</summary>
+        <div class="answer">Much of the process can be prepared remotely, and parts can be done via power of attorney. For bank account opening, most banks require one in-person visit — we schedule and accompany you so a single short trip is enough.</div>
+      </details>
+      <details>
+        <summary>Can you help me find an office or shop before I arrive?</summary>
+        <div class="answer">Absolutely. Tell us your budget, preferred city and space requirements — we shortlist properties, send video walkthroughs, and can negotiate the lease on your behalf before you even land.</div>
+      </details>
+      <details>
+        <summary>What ongoing obligations will my company have?</summary>
+        <div class="answer">Croatian companies must keep books with a licensed accountant, file annual financial statements, and handle VAT returns if registered. We connect you with English-speaking accountants and keep you on track.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <span class="eyebrow" style="background:rgba(230,57,70,.18);color:#ff9aa2">Get Started</span>
+      <h2 class="section-title">Let's Open Your Croatian Business</h2>
+      <p class="section-sub">Book a free 30-minute consultation. We'll assess your plans, explain the exact steps, and send you a fixed-price proposal — no obligations.</p>
+      <div class="c-item">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38b6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div><b>hello@adrialaunch.hr</b><span>We reply within one business day</span></div>
+      </div>
+      <div class="c-item">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38b6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div><b>+385 1 234 5678</b><span>Mon–Fri, 9:00–18:00 CET · WhatsApp available</span></div>
+      </div>
+      <div class="c-item">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38b6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><b>Ilica 1, 10000 Zagreb, Croatia</b><span>Offices in Zagreb &amp; Split</span></div>
+      </div>
+    </div>
+
+    <form class="reveal" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <div class="f-row">
+        <div>
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="John Smith" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="john@example.com" required>
+        </div>
+      </div>
+      <div class="f-row">
+        <div>
+          <label for="country">Your Country</label>
+          <input type="text" id="country" name="country" placeholder="e.g. United States">
+        </div>
+        <div>
+          <label for="service">I'm interested in</label>
+          <select id="service" name="service">
+            <option>Company Formation</option>
+            <option>Bank Account Opening</option>
+            <option>Legal Establishment</option>
+            <option>Office / Shop Rental</option>
+            <option>Residence Permit</option>
+            <option>Full Setup Package</option>
+          </select>
+        </div>
+      </div>
+      <label for="message">Tell us about your business plans</label>
+      <textarea id="message" name="message" rows="4" placeholder="What kind of business would you like to open in Croatia?"></textarea>
+      <button type="submit" class="btn btn-primary">Request Free Consultation</button>
+      <p class="form-note">No spam, ever. Your details stay confidential.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="logo">
+          <div class="mark"></div>
+          Adria<span class="accent">Launch</span>
+        </a>
+        <p class="foot-desc">Your trusted partner for company formation, banking, legal setup and commercial real estate in Croatia.</p>
+      </div>
+      <div>
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Company Formation</a></li>
+          <li><a href="#services">Bank Account Opening</a></li>
+          <li><a href="#services">Legal Establishment</a></li>
+          <li><a href="#services">Office &amp; Shop Rentals</a></li>
+          <li><a href="#services">Residence Permits</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#why">Why Croatia</a></li>
+          <li><a href="#process">How It Works</a></li>
+          <li><a href="#testimonials">Client Stories</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li>hello@adrialaunch.hr</li>
+          <li>+385 1 234 5678</li>
+          <li>Ilica 1, 10000 Zagreb</li>
+          <li>Croatia, EU</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 AdriaLaunch Consulting. All rights reserved.</span>
+      <span>Made with ❤ on the Adriatic</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  const hamburger = document.getElementById('hamburger');
+  const menu = document.getElementById('menu');
+  hamburger.addEventListener('click', () => menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Animated counters in hero
+  const stats = document.querySelectorAll('.stat b');
+  const animate = (el) => {
+    const raw = el.textContent;
+    const num = parseInt(raw.replace(/\D/g,''), 10);
+    if (isNaN(num)) return;
+    const suffix = raw.replace(/[\d]/g,'');
+    let cur = 0; const stepCt = 40; const inc = num / stepCt;
+    const t = setInterval(() => {
+      cur += inc;
+      if (cur >= num) { el.textContent = raw; clearInterval(t); }
+      else el.textContent = Math.floor(cur) + suffix;
+    }, 30);
+  };
+  const heroIO = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) { stats.forEach(animate); heroIO.disconnect(); } });
+  }, { threshold: 0.3 });
+  if (stats.length) heroIO.observe(stats[0]);
+</script>
+</body>
+</html>
